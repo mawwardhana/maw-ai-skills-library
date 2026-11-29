@@ -1,0 +1,34 @@
+name: Auto Sync AI Skills
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari pukul 08:00 WITA (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Memungkinkan Anda menekan tombol Run secara manual kapan saja
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Buka Repositori Library
+        uses: actions/checkout@v4
+
+      - name: Tarik Skill Terbaru dari Sumber Luar
+        run: |
+          # 1. Contoh dari WenyuChiou/ai-research-skills (katalog utama)
+          mkdir -p 01-riset-publikasi/ai-research-wenyuchiou
+          curl -sL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/README.md" -o 01-riset-publikasi/ai-research-wenyuchiou/PANDUAN_UTAMA.md
+
+          # Tambahkan skill lain di bawah baris ini dengan format yang sama:
+          # mkdir -p 01-riset-publikasi/nama-folder-anda
+          # curl -sL "URL_RAW_SKILL_MD" -o 01-riset-publikasi/nama-folder-anda/SKILL.md
+
+      - name: Simpan Jika Ada Pembaruan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update koleksi skills" && git push)
