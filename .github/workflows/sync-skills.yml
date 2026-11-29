@@ -16,19 +16,120 @@ jobs:
       - name: Buka Repositori Library
         uses: actions/checkout@v4
 
-      - name: Tarik Skill Terbaru dari Sumber Luar
+      - name: Tarik dan Perbarui Seluruh Skill dari Upstream
         run: |
-          # 1. Contoh dari WenyuChiou/ai-research-skills (katalog utama)
+          # ==========================================
+          # 01. RISET & PUBLIKASI (WenyuChiou)
+          # ==========================================
           mkdir -p 01-riset-publikasi/ai-research-wenyuchiou
-          curl -sL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/README.md" -o 01-riset-publikasi/ai-research-wenyuchiou/PANDUAN_UTAMA.md
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/README.md" -o 01-riset-publikasi/ai-research-wenyuchiou/PANDUAN_UTAMA.md || true
 
-          # Tambahkan skill lain di bawah baris ini dengan format yang sama:
-          # mkdir -p 01-riset-publikasi/nama-folder-anda
-          # curl -sL "URL_RAW_SKILL_MD" -o 01-riset-publikasi/nama-folder-anda/SKILL.md
+          mkdir -p 01-riset-publikasi/literature-triage-matrix
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/catalog/literature-triage-matrix/SKILL.md" -o 01-riset-publikasi/literature-triage-matrix/SKILL.md || true
 
-      - name: Simpan Jika Ada Pembaruan
+          mkdir -p 01-riset-publikasi/gap-to-topic
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/catalog/gap-to-topic/SKILL.md" -o 01-riset-publikasi/gap-to-topic/SKILL.md || true
+
+          mkdir -p 01-riset-publikasi/research-design-helper
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/catalog/research-design-helper/SKILL.md" -o 01-riset-publikasi/research-design-helper/SKILL.md || true
+
+          # ==========================================
+          # 02. PENULISAN AKADEMIK & DOKUMEN
+          # ==========================================
+          mkdir -p 02-penulisan-akademik/academic-writing-skills
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/catalog/academic-writing-skills/SKILL.md" -o 02-penulisan-akademik/academic-writing-skills/SKILL.md || true
+
+          mkdir -p 02-penulisan-akademik/paper-review
+          curl -fsSL "https://raw.githubusercontent.com/WenyuChiou/ai-research-skills/main/catalog/paper-review/SKILL.md" -o 02-penulisan-akademik/paper-review/SKILL.md || true
+
+          mkdir -p 02-penulisan-akademik/docx-generator
+          curl -fsSL "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md" -o 02-penulisan-akademik/docx-generator/SKILL.md || true
+
+          mkdir -p 02-penulisan-akademik/pdf-generator
+          curl -fsSL "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md" -o 02-penulisan-akademik/pdf-generator/SKILL.md || true
+
+          # ==========================================
+          # 03. KURIKULUM OBE & STRUKTURAL PT
+          # ==========================================
+          mkdir -p 03-kurikulum-struktural/internal-comms
+          curl -fsSL "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md" -o 03-kurikulum-struktural/internal-comms/SKILL.md || true
+
+          mkdir -p 03-kurikulum-struktural/xlsx-kpi-tracker
+          curl -fsSL "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md" -o 03-kurikulum-struktural/xlsx-kpi-tracker/SKILL.md || true
+
+          mkdir -p 03-kurikulum-struktural/obe-rubric-local
+          if [ ! -f 03-kurikulum-struktural/obe-rubric-local/SKILL.md ]; then
+            cat << 'EOF' > 03-kurikulum-struktural/obe-rubric-local/SKILL.md
+          ---
+          name: obe-rubric-local
+          description: Panduan penyusunan kurikulum OBE, pemetaan CPL-CPMK-Sub-CPMK, serta rubrik penilaian berbasis KKNI dan standar LAM.
+          ---
+          # Standar Kurikulum OBE & Mutu Akademik
+          1. Pastikan seluruh capaian pembelajaran menggunakan kata kerja operasional (KKO) Taksonomi Bloom revisi yang terukur.
+          2. Hubungkan secara eksplisit setiap Bahan Kajian, Metode Pembelajaran (PBL/PjBL/RBE), dan Bobot Penilaian dengan CPL dan CPMK.
+          3. Selaraskan struktur dokumen dengan siklus PPEPP (Penetapan, Pelaksanaan, Evaluasi, Pengendalian, Peningkatan) dan instrumen akreditasi LAM-PTKes / LAMDIK.
+          EOF
+          fi
+
+          # ==========================================
+          # 04. KONSULTAN MANAJEMEN & STRATEGI
+          # ==========================================
+          mkdir -p 04-konsultan-strategi/brainstorming-framework
+          curl -fsSL "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md" -o 04-konsultan-strategi/brainstorming-framework/SKILL.md || true
+
+          mkdir -p 04-konsultan-strategi/writing-plans
+          curl -fsSL "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md" -o 04-konsultan-strategi/writing-plans/SKILL.md || true
+
+          # ==========================================
+          # 05. DATA ANALIS & SYNTHETIC DATA GENERATOR
+          # ==========================================
+          mkdir -p 05-data-analis-generator/statistical-analysis
+          curl -fsSL "https://raw.githubusercontent.com/K-Dense-AI/claude-scientific-skills/main/scientific-skills/statistical-analysis/SKILL.md" -o 05-data-analis-generator/statistical-analysis/SKILL.md || true
+
+          mkdir -p 05-data-analis-generator/exploratory-data-analysis
+          curl -fsSL "https://raw.githubusercontent.com/K-Dense-AI/claude-scientific-skills/main/scientific-skills/exploratory-data-analysis/SKILL.md" -o 05-data-analis-generator/exploratory-data-analysis/SKILL.md || true
+
+          mkdir -p 05-data-analis-generator/synthetic-data-gen
+          if [ ! -f 05-data-analis-generator/synthetic-data-gen/SKILL.md ]; then
+            cat << 'EOF' > 05-data-analis-generator/synthetic-data-gen/SKILL.md
+          ---
+          name: synthetic-data-gen
+          description: Membangun dataset simulasi terstruktur (kuesioner skala Likert, demografi responden, dan time-series) dengan parameter statistik terkontrol menggunakan Python.
+          ---
+          # Standar Pembuatan Data Sintetis
+          1. Selalu gunakan Python (numpy/pandas/scipy) dengan `np.random.seed()` agar hasil simulasi dapat direproduksi.
+          2. Untuk data kuesioner (skala Likert 1-5 atau 1-7), bangkitkan skor item dari variabel laten menggunakan matriks korelasi atau factor loading target agar uji validitas (AVE/outer loading) dan reliabilitas (Cronbach Alpha/CR) realistis.
+          3. Sertakan variabel demografi yang proporsional dengan konteks populasi penelitian, lalu ekspor hasil ke format `.csv` atau `.xlsx`.
+          EOF
+          fi
+
+          # ==========================================
+          # 06. WEB SCRAPING & OTOMASI PYTHON
+          # ==========================================
+          mkdir -p 06-web-scraping/webapp-testing
+          curl -fsSL "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md" -o 06-web-scraping/webapp-testing/SKILL.md || true
+
+          mkdir -p 06-web-scraping/academic-scraper-local
+          if [ ! -f 06-web-scraping/academic-scraper-local/SKILL.md ]; then
+            cat << 'EOF' > 06-web-scraping/academic-scraper-local/SKILL.md
+          ---
+          name: academic-scraper-local
+          description: Standar pembuatan skrip Python dan Google Colab untuk ekstraksi metadata jurnal ilmiah dengan perlindungan anti-blokir.
+          ---
+          # Standar Perancangan Web Scraper Akademik
+          1. Selalu rancang skrip modular dalam Python (`requests`, `BeautifulSoup`, atau `playwright`) yang siap dijalankan di lingkungan lokal Windows maupun Google Colab.
+          2. Wajib menyertakan rotasi `User-Agent`, penanganan HTTP error (`try-except` dengan exponential backoff), dan jeda acak (`time.sleep(random.uniform(2, 5))`) agar tidak membebani server repositori tujuan.
+          3. Simpan hasil ekstraksi secara bertahap (checkpointing) ke CSV/Excel agar data tidak hilang jika koneksi terputus di tengah jalan.
+          EOF
+          fi
+
+      - name: Hapus File Kosong Jika Ada URL Upstream Berubah
+        run: |
+          find . -name "SKILL.md" -type f -empty -delete
+
+      - name: Simpan Perubahan ke Repositori
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update koleksi skills" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-sync 18 AI Skills untuk seluruh peran" && git push)
